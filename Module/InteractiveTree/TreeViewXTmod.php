@@ -66,7 +66,7 @@ class TreeViewXTmod
     private $markDeceased;
 
     /**
-     * CCE installed?
+     * CCE installed and accessible?
      * @var bool
      */
     private $CCEok;
@@ -115,7 +115,8 @@ class TreeViewXTmod
      * @param string $name the name of the TreeView object’s instance
      */
     public function __construct(string $name, string $module, Tree $tree, string $XREFroot, string $mode,
-                                int $showmatri = 0, bool $markdeceased = false, bool $showImplex = false, bool $suppImplex = false
+                                int $showmatri = 0, bool $markdeceased = false, bool $showImplex = false, bool $suppImplex = false,
+                                bool $withCCE = true
                                 )
     {
         $this->tree = $tree;
@@ -129,7 +130,7 @@ class TreeViewXTmod
         if( $this->suppImplex ) { $this->showImplex = true; }
         $this->module       = $module;
 
-        $this->CCEok        = class_exists("HuHwt\WebtreesMods\ClippingsCartEnhanced\ClippingsCartEnhancedModule", true);
+        $this->CCEok        = $withCCE;
         $this->vERok        = false;
 
         $this->rcLfd        = '';

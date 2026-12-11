@@ -99,6 +99,12 @@ class InteractiveTreeXT extends InteractiveTreeModule implements ModuleGlobalInt
      */
     private bool $vERok = false;
 
+    /**
+     * _huhwt-cce_ installed and accessible?
+     * @var bool
+     */
+    private bool $CCEok = false;
+
     public function __construct() {
       $this->huh = json_decode('"\u210D"') . "&" . json_decode('"\u210D"') . "wt";
       $this->huh_short = json_decode('"\u210D"');
@@ -122,7 +128,7 @@ class InteractiveTreeXT extends InteractiveTreeModule implements ModuleGlobalInt
      * @return string
      */
     public function customModuleVersion(): string {
-        return '2.2.5.0';
+        return '2.2.6.0-final';
     }
 
     /**
@@ -301,9 +307,9 @@ class InteractiveTreeXT extends InteractiveTreeModule implements ModuleGlobalInt
         }
         Session::put('XTV_dumpDir', $dump_dir);
 
-        $this->vERok = $this->test_VER_();
+        $this->vERok = $this->test_vER_();
 
-    }
+  }
 
     /**
      * Actions Tab-Context
@@ -455,6 +461,8 @@ class InteractiveTreeXT extends InteractiveTreeModule implements ModuleGlobalInt
 
         $module = Validator::attributes($request)->string('module');
 
+        $this->CCEok = $this->test_CCE_($tree, $user);
+  
         [ $tvPrefix, $tvPrefLabel ] = $this->configuration->getTvPrefix();
         $htmlAr = [];
         $jsAr = [];
@@ -470,7 +478,7 @@ class InteractiveTreeXT extends InteractiveTreeModule implements ModuleGlobalInt
         $tvPref         = 'tv' . $tvPrefix[0] . 'C';
         $XREFroot       = $individual->xref();
 
-        $tv = new TreeViewXTmod($tvPref, $module, $tree, $XREFroot, $showseparated, $showmatri, $markdeceased, $showimplex, $suppimplex);
+        $tv = new TreeViewXTmod($tvPref, $module, $tree, $XREFroot, $showseparated, $showmatri, $markdeceased, $showimplex, $suppimplex, $this->CCEok);
         $tv->init();
 
         $vERdata        = [];

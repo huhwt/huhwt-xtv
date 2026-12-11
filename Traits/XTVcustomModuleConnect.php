@@ -18,6 +18,8 @@ declare(strict_types=1);
 
 namespace HuHwt\WebtreesMods\InteractiveTreeXT\Traits;
 
+use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\Contracts\UserInterface;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Menu;
 use Fisharebest\Webtrees\Services\ModuleService;
@@ -25,6 +27,8 @@ use Fisharebest\Webtrees\Session;
 use Fisharebest\Webtrees\Tree;
 
 use Cissee\Webtrees\Module\ExtendedRelationships\ExtendedRelationshipModule;
+use Fisharebest\Webtrees\GuestUser;
+use Fisharebest\Webtrees\User;
 use phpDocumentor\Reflection\Types\Integer;
 use Psr\Http\Message\ResponseInterface;
 
@@ -59,13 +63,32 @@ trait XTVcustomModuleConnect
      * 
      * test if _extended_relationships_ is installed
      */
-    private function test_VER_ () : bool
+    private function test_vER_ () : bool
     {
         $retval = false;
         $this->module_service = new ModuleService();
         $extended_relationships = $this->module_service->findByName('_vesta_extended_relationships_');
         if ($extended_relationships !== null ) {
             $retval = true;
+        }
+        return $retval;
+    }
+
+    /**
+     * @param Tree              $tree
+     * @param UserInterface     $user
+     *
+     * @return bool
+     * 
+     * test if _huhwt-cce_ is installed and accessible
+     */
+    private function test_CCE_ (Tree $tree, UserInterface $user) : bool
+    {
+        $retval = false;
+        $this->module_service = new ModuleService();
+        $CCE_module = $this->module_service->findByName('_huhwt-cce_');
+        if ($CCE_module !== null ) {
+            $retval =  $CCE_module->accessLevel($tree, 'Fisharebest\Webtrees\Module\ModuleMenuInterface') >= Auth::accessLevel($tree, $user);
         }
         return $retval;
     }

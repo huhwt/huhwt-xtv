@@ -1,0 +1,37 @@
+{
+    "name": "huhwt/huhwt-xtv",
+    "description": "Webtrees 'Interactive Treeview – eXTended Version' – Export as PNG, dynamic name lists, statistics, export of lists, expandable and collapsible subtrees, step-by-step expansion, scrollable view area, predefined number of generations for tree creation (1–25), support for implex, pagemap, highlighting/filtering of deceased individuals",
+    "license": [
+        "GPL-3.0-or-later"
+    ],
+    "keywords": [
+        "webtrees",
+        "custom module"
+    ],
+    "authors": [
+        {
+            "name": "EW.Heinrich",
+            "homepage": "https://github.com/huhwt",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/huhwt/huhwt-xtv",
+    "support": {
+        "issues": "https://github.com/huhwt/huhwt-xtv/issues"
+    },
+    "repositories": [
+        {
+            "url": "https://github.com/huhwt/webtrees-common.git",
+            "type": "git"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "conflict": {
+        "fisharebest/webtrees": "<2.2.3"
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}
